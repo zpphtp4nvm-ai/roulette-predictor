@@ -6,9 +6,11 @@
   'use strict';
   if (window.__rpo) { window.__rpo.toggle(); return; }
   var ON = 'roulette-overlay-on', q = location.hash + ' ' + location.search, on = false;
+  // Loaded on request (bookmark or Shortcut): the script's own address ends in ?go.
+  var cs = document.currentScript, go = !!window.__rpoGo || !!(cs && cs.src && /[?&#]go\b/.test(cs.src));
   try { on = localStorage.getItem(ON) === '1'; } catch (e) {}
   if (/predictor=off/.test(q)) { try { localStorage.removeItem(ON); } catch (e) {} on = false; }
-  else if (window.__rpoGo || /[#?&]predictor\b/.test(q)) { on = true; try { localStorage.setItem(ON, '1'); } catch (e) {} }
+  else if (go || /[#?&]predictor\b/.test(q)) { on = true; try { localStorage.setItem(ON, '1'); } catch (e) {} }
   if (!on) {
     // Adding #predictor to the address of a page that's already open: turn on and reload.
     window.addEventListener('hashchange', function () { if (/predictor/.test(location.hash) && !/predictor=off/.test(location.hash)) { try { localStorage.setItem(ON, '1'); } catch (e) {} location.reload(); } });
