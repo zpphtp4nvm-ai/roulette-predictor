@@ -17,13 +17,26 @@ Two ways to use it:
 
 The add-on stays hidden for every visitor. To turn it on for a device, open the page once with `#predictor` at the end of its address; that device remembers it. Open the page with `#predictor=off`, or use **Turn off on this device** in the panel, to turn it off.
 
-**Without changing the site:** make a browser bookmark whose address is:
+**Without changing the site, on iPhone or iPad:** use a bookmark or a Shortcut. Both load the add-on into the page you are on. They need the site to allow scripts from other addresses.
+
+*Bookmark.* Bookmark any page, then edit the bookmark and replace its address with:
 
 ```
-javascript:(function(){window.__rpoGo=1;if(window.__rpo){window.__rpo.toggle();return}var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/zpphtp4nvm-ai/roulette-predictor@main/roulette-overlay.js';document.head.appendChild(s)})()
+javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/zpphtp4nvm-ai/roulette-predictor@f6ae9e8f3e3a27f6ef2c5778465dfe7e44c38ca7/roulette-overlay.js?go';document.documentElement.appendChild(s)})()
 ```
 
-On the wheel page, tap the bookmark. Tapping it again hides or shows the panel. This needs the site to allow scripts from other addresses.
+On the wheel page, open the **Bookmarks** list (the book icon) and tap the bookmark there. Running it from the address bar's suggestions is blocked by Safari and shows "JavaScript isn't allowed to be used this way". Tapping it again hides or shows the panel.
+
+*Shortcut* (works where bookmarks are blocked). In Settings, turn on **Apps → Shortcuts → Advanced → Allow Running Scripts**. In the Shortcuts app, create a shortcut with one action, **Run JavaScript on Web Page**, containing:
+
+```
+var s = document.createElement('script');
+s.src = 'https://cdn.jsdelivr.net/gh/zpphtp4nvm-ai/roulette-predictor@f6ae9e8f3e3a27f6ef2c5778465dfe7e44c38ca7/roulette-overlay.js?go';
+document.documentElement.appendChild(s);
+completion(true);
+```
+
+In the shortcut's details, turn on **Show in Share Sheet**. On the wheel page, tap **Share** and pick the shortcut.
 
 ## Limits
 
